@@ -262,14 +262,6 @@ set $ws8 "8: 8 "
 set $ws9 "9: 9 "
 set $ws10 "10: 10 "
 
-# use workspaces on different displays:
-# where you have to replace VGA-0/HDMI-0 with the names for your displays
-# you can get from xrandr command
-#workspace $ws1 output VGA-0
-#workspace $ws2 output VGA-0
-#workspace $ws3 output HDMI-0
-#workspace $ws4 output HDMI-0
-#workspace $ws5 output HDMI-0
 
 # bind program to workspace and focus to them on startup:
 assign [class="Alacritty"] $ws1
@@ -279,6 +271,8 @@ assign [class="thunderbird"] $ws4
 
 # automatic set focus new window if it opens on another workspace than the current:
 for_window [class=Alacritty] focus
+# for_window [class="Alacritty"] border pixel 1
+
 for_window [class=(?i)chromium] focus
 for_window [class=Thunar] focus
 for_window [class=Thunderbird] focus
@@ -403,7 +397,6 @@ for_window [class="urxvt"] border pixel 2
 # Define colors variables:
 set $darkbluetrans	#08052be6
 set $darkblue		#08052b
-set $lightblue		#5294e2
 set $urgentred		#e53935
 set $white		#ffffff
 set $black		#000000
@@ -412,14 +405,13 @@ set $purple		#e345ff
 set $darkgrey		#383c4a 
 set $grey		#b0b5bd
 set $mediumgrey		#646464
-set $yellowbrown	#E79714
 
 # define colors for windows:
 #class		            	border	     bground		text		indicator	child_border
 client.focused		    	$darkgrey  $darkbluetrans	$white		$mediumgrey	$mediumgrey
 client.unfocused	    	$wallpapergrey	 $wallpapergrey	$grey		$darkgrey	$wallpapergrey
 client.focused_inactive		$darkblue	 $darkblue	$grey		$black		$black
-client.urgent		    	$urgentred	 $wallpapergrey	$white		$yellowbrown	$yellowbrown
+client.urgent		    	$urgentred	 $wallpapergrey	$white		$urgentred	$urgentred
 
 ############################################
 # bar settings (input comes from i3blocks) #
@@ -450,51 +442,10 @@ bar {
             inactive_workspace $wallpapergrey $wallpapergrey $mediumgrey
         }
 
-# 		    colors {
-# 		    separator          $purple
-# 		    background         $black
-# 		    statusline         $white
-# #                          		border 		        bg		txt		indicator
-# 		focused_workspace	$mediumgrey	   	    $grey		$darkgrey	$purple
-# 		active_workspace	$lightblue      	$black	$darkgrey	$purple
-# 		inactive_workspace	$darkgrey   		$black	$grey		$purple
-# 		urgent_workspace	$urgentred	    	$urgentred	$white		$purple
-# 	}
 }
 
 # Keybinding to toggle bar visibility
 bindsym $mod+i bar mode toggle
-
-# you can add different bars for multidisplay setups on each display:
-# set output HDMI-0 to the display you want the bar, --transparency can be set.
-# Transparency needs rgba color codes to be used where the last two letters are the transparency factor see here:
-# https://gist.github.com/lopspower/03fb1cc0ac9f32ef38f4
-# #08052be6 --> e6=90%
-
-# bar {
-#	font pango: Noto Sans Regular 10
-#	status_command i3blocks -c ~/.config/i3/i3blocks-2.conf
-#	i3bar_command i3bar --transparency
-#	output HDMI-0
-#	position bottom
-#
-# When strip_workspace_numbers is set to yes,
-# any workspace that has a name of the form
-# “[n][:][NAME]” will display only the name.
-#strip_workspace_numbers yes
-##strip_workspace_name no
-#
-#	colors {
-#		separator          $purple
-#		background         $darkbluetrans
-#        	statusline         $white
-#					border		bg		txt		indicator
-#		focused_workspace	$lighterblue	$lighterblue	$darkblue	$purple
-#		active_workspace	$lightdblue	$lightdblue	$darkblue	$purple
-#		inactive_workspace	$darkblue	$darkblue	$lightdblue	$purple
-#		urgent_workspace	$urgentred	$urgentred	$white		$purple
-#	}
-#}
 
 #####################################
 # Application menu handled by rofi: #
