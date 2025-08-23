@@ -5,16 +5,16 @@ decorations = "none"
 dynamic_padding = true
 
 [font]
-normal = { family = "JetBrainsMono Nerd Font", style = "SemiBold" }
-size = 10.5
+normal = { family = "JetBrainsMono Nerd Font", style = "Regular" }
+size = 11
 
 [colors.primary]
-background = "#151515"
-foreground = "#E5E5E5"
+background = "#000000"
+foreground = "#FFFFFF"
 
 [colors.cursor]
 text = "CellBackground"
-cursor = "#E5E5E5"
+cursor = "#FFFFFF"
 
 [selection]
 save_to_clipboard = true

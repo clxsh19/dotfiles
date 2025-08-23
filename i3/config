@@ -48,14 +48,14 @@ workspace_layout default
 ##############################
 
 #border indicator on windows:
-new_window pixel 2
-new_float pixel 2
+new_window pixel 1
+new_float pixel 1
 # thin borders
 # hide_edge_borders both
 
 # Set inner/outer gaps
-gaps inner 2
-gaps outer 0
+gaps inner 4
+gaps outer 1
 # smart_gaps on
 
 # show window title bars (not officially supported with i3gaps)
@@ -264,18 +264,18 @@ set $ws10 "10: 10 "
 
 
 # bind program to workspace and focus to them on startup:
-assign [class="Alacritty"] $ws1
-assign [class="(?i)chromium"] $ws2
-assign [class="Thunar"] $ws3
-assign [class="thunderbird"] $ws4
+# assign [class="Alacritty"] $ws1
+# assign [class="(?i)chromium"] $ws2
+# assign [class="Thunar"] $ws3
+# assign [class="thunderbird"] $ws4
 
 # automatic set focus new window if it opens on another workspace than the current:
-for_window [class=Alacritty] focus
+# for_window [class=Alacritty] focus
 # for_window [class="Alacritty"] border pixel 1
-
-for_window [class=(?i)chromium] focus
-for_window [class=Thunar] focus
-for_window [class=Thunderbird] focus
+#
+# for_window [class=(?i)chromium] focus
+# for_window [class=Thunar] focus
+# for_window [class=Thunderbird] focus
 
 
 #############################################
@@ -423,10 +423,10 @@ bar {
         # mode hide
         # hidden_state hide
         modifier none
-		font pango:JetBrainsMono NF SemiBold 11
+		font pango:JetBrainsMono NF SemiBold 10
 		status_command i3blocks -c ~/.config/i3/i3blocks.conf
         position top
-        # tray_padding 0
+        tray_padding 1
         padding 1
 
 
